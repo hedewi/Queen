@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>برنامج إدارة طلبيات الإكسسوارات — Queen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-16">
+
+  <div class="max-w-xl mx-auto px-4 pt-5">
+    
+    <!-- Header -->
+    <header class="bg-gradient-to-l from-pink-600 to-rose-500 text-white rounded-3xl p-5 shadow-md mb-5 flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">طلبيات الإكسسوارات</h1>
+          <span id="syncStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white">وضع محلي</span>
+        </div>
+        <p class="text-rose-100 text-xs sm:text-sm mt-1">ملاحظات فحص الرف وتحديد ما يُطلب وما يُحذف</p>
+      </div>
+      <div class="bg-white/20 p-3 rounded-2xl backdrop-blur-sm shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- Cloud Sync Setup Banner -->
+    <div id="cloudSyncCard" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-indigo-200 mb-5">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-extrabold text-indigo-950">مزامنة القوائم بين الموبايلات</h2>
+          <p id="cloudSyncDesc" class="text-xs text-slate-500 mt-0.5">غير مفعّلة حالياً — البيانات محفوظة على هذا الجهاز فقط.</p>
+        </div>
+        <button type="button" id="toggleSyncPanelBtn" class="text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 px-3 py-2 rounded-xl transition cursor-pointer shrink-0">
+          إعداد المزامنة
+        </button>
+      </div>
+
+      <div id="syncPanel" class="hidden mt-4 pt-4 border-t border-slate-200 space-y-3">
+        <div>
+          <label for="fbDbUrlInput" class="block text-xs font-bold text-slate-700 mb-1">رابط قاعدة بيانات Firebase (Database URL)</label>
+          <input 
+            type="url" 
+            id="fbDbUrlInput" 
+            dir="ltr"
+            placeholder="https://queen-xxxxx-default-rtdb.firebaseio.com" 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-slate-50 focus:border-indigo-500 focus:outline-none text-left"
+          >
+        </div>
+        <div>
+          <label for="fbApiKeyInput" class="block text-xs font-bold text-slate-700 mb-1">مفتاح API Key (اختياري)</label>
+          <input 
+            type="text" 
+            id="fbApiKeyInput" 
+            dir="ltr"
+            placeholder="AIzaSy..." 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-slate-50 focus:border-indigo-500 focus:outline-none text-left"
+          >
+        </div>
+        <div>
+          <label for="syncRoomInput" class="block text-xs font-bold text-slate-700 mb-1">كود الغرفة المشتركة (للمزامنة مع نفس الأشخاص)</label>
+          <input 
+            type="text" 
+            id="syncRoomInput" 
+            dir="ltr"
+            placeholder="queen-orders-room" 
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-slate-50 focus:border-indigo-500 focus:outline-none text-left"
+          >
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" id="connectSyncBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+            حفظ وتفعيل المزامنة
+          </button>
+          <button type="button" id="disconnectSyncBtn" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2.5 px-3.5 rounded-xl text-xs transition cursor-pointer">
+            إيقاف
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shelf Check Note Section -->
+    <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border-2 border-amber-200 mb-5">
+      <label for="shelfNoteInput" class="block text-sm font-extrabold text-amber-950 mb-2 flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+        <span>ملاحظة فحص الرصيد على الرف</span>
+      </label>
+      <p class="text-xs text-slate-500 mb-3">اكتب اسم الصنف هنا لتذكر نفسك بفحص رصيده على الرف؛ إن احتجت طلبه أضفه للطلبية، وإن وجدت رصيده كويس احذفه.</p>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input 
+          type="text" 
+          id="shelfNoteInput" 
+          placeholder="مثال: شوف رصيد الانسيال الذهبي ع الرف..." 
+          class="flex-1 px-4 py-3 rounded-2xl border-2 border-amber-100 focus:border-amber-500 focus:outline-none text-sm sm:text-base bg-amber-50/40 focus:bg-white transition-all"
+          autocomplete="off"
+        >
+        <button 
+          type="button" 
+          id="addShelfNoteBtn" 
+          class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold py-3 px-4 rounded-2xl transition-all flex items-center justify-center gap-1.5 text-sm shadow-sm cursor-pointer shrink-0"
+        >
+          <span>+</span>
+          <span>إضافة ملاحظة</span>
+        </button>
+      </div>
+      <p id="shelfNoteError" class="hidden text-rose-600 text-xs font-bold mt-2">⚠️ من فضلك اكتب ملاحظة الصنف أولاً</p>
+
+      <!-- Shelf Notes List -->
+      <div id="shelfNotesList" class="mt-3.5 space-y-2"></div>
+    </div>
+
+    <!-- Manual Order Input Section -->
+    <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200 mb-5">
+      <label for="productInput" class="block text-sm font-bold text-slate-700 mb-2.5 flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+        إضافة منتج جديد للطلبية
+      </label>
+      
+      <div class="flex flex-col gap-3">
+        <!-- Product Name Input -->
+        <input 
+          type="text" 
+          id="productInput" 
+          placeholder="اكتب اسم المنتج هنا (مثال: سلسلة ذهبي، خاتم فضة...)" 
+          class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-rose-500 focus:outline-none text-base bg-slate-50 focus:bg-white transition-all"
+          autocomplete="off"
+        >
+
+        <!-- Optional Product Note Input -->
+        <input 
+          type="text" 
+          id="productNoteInput" 
+          placeholder="ملاحظة للصنف تظهر في رسالة الواتس (اختياري: لون، مقاس، موديل...)" 
+          class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 focus:border-rose-400 focus:outline-none text-sm bg-slate-50 focus:bg-white transition-all"
+          autocomplete="off"
+        >
+        
+        <!-- Quantity & Add Button Row -->
+        <div class="flex items-center gap-2.5">
+          <!-- Quantity Control -->
+          <div class="flex items-center bg-slate-50 border-2 border-slate-200 rounded-2xl px-2.5 py-1.5 shrink-0">
+            <span class="text-xs font-bold text-slate-500 ml-2">العدد:</span>
+            <button type="button" id="decNewQtyBtn" class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-lg hover:bg-slate-100 active:scale-95 transition flex items-center justify-center">-</button>
+            <input type="number" id="newQtyInput" value="1" min="1" class="w-12 text-center font-extrabold text-slate-800 bg-transparent focus:outline-none text-base">
+            <button type="button" id="incNewQtyBtn" class="w-8 h-8 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-lg hover:bg-slate-100 active:scale-95 transition flex items-center justify-center">+</button>
+          </div>
+
+          <!-- Add Button -->
+          <button 
+            type="button" 
+            id="addBtn"
+            class="flex-1 bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold py-3.5 px-4 rounded-2xl transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer text-base"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>إضافة للطلبية</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Validation Warning -->
+      <p id="inputError" class="hidden text-rose-600 text-xs font-bold mt-2.5 flex items-center gap-1">
+        <span>⚠️ من فضلك اكتب اسم المنتج أولاً قبل الضغط على إضافة</span>
+      </p>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="grid grid-cols-4 gap-2 mb-5">
+      <div class="bg-white p-2.5 rounded-2xl border border-slate-200 text-center shadow-sm">
+        <div class="text-[11px] text-slate-500 font-semibold">الأصناف</div>
+        <div id="totalCount" class="text-lg font-extrabold text-slate-800 mt-0.5">0</div>
+      </div>
+      <div class="bg-emerald-50 p-2.5 rounded-2xl border border-emerald-200 text-center shadow-sm">
+        <div class="text-[11px] text-emerald-700 font-semibold">تم الطلب</div>
+        <div id="orderedCount" class="text-lg font-extrabold text-emerald-600 mt-0.5">0</div>
+      </div>
+      <div class="bg-amber-50 p-2.5 rounded-2xl border border-amber-200 text-center shadow-sm">
+        <div class="text-[11px] text-amber-700 font-semibold">إجمالي القطع</div>
+        <div id="totalPiecesCount" class="text-lg font-extrabold text-amber-600 mt-0.5">0</div>
+      </div>
+      <div class="bg-slate-100 p-2.5 rounded-2xl border border-slate-200 text-center shadow-sm">
+        <div class="text-[11px] text-slate-600 font-semibold">لم يتم</div>
+        <div id="pendingCount" class="text-lg font-extrabold text-slate-700 mt-0.5">0</div>
+      </div>
+    </div>
+
+    <!-- Products List Container -->
+    <div id="productsList" class="space-y-3">
+      <!-- Items rendered here via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="text-center py-12 px-4 bg-white rounded-3xl border border-dashed border-slate-300">
+      <div class="bg-rose-50 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-3 text-rose-500">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-slate-700">قائمة الطلبية فارغة حالياً</h3>
+      <p class="text-xs sm:text-sm text-slate-400 mt-1">أضف منتجاً للطلبية أو حوّله مباشرة من ملاحظات فحص الرف</p>
+    </div>
+
+    <!-- Bottom Actions (Normal Flow - Never blocks keyboard) -->
+    <div id="bottomActions" class="mt-6 pt-4 border-t border-slate-200 flex flex-col gap-2.5">
+      <button 
+        type="button"
+        id="copyBtn"
+        class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold py-3.5 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2 text-base cursor-pointer"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+        </svg>
+        <span>نسخ الطلبية للواتساب</span>
+      </button>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button 
+          type="button"
+          id="deleteOrderedBtn"
+          class="bg-rose-600 hover:bg-rose-700 active:scale-95 text-white font-bold py-3.5 px-4 rounded-2xl shadow-sm transition flex items-center justify-center gap-1.5 text-sm cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          <span>حذف ما تم طلبه</span>
+        </button>
+
+        <button 
+          type="button"
+          id="resetBtn"
+          class="bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-700 font-bold py-3.5 px-4 rounded-2xl transition flex items-center justify-center gap-1.5 text-sm cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>تصفير الكل</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Inline Feedback Message -->
+    <div id="feedbackMsg" class="hidden mt-3 text-center py-2.5 px-4 rounded-xl bg-slate-800 text-white text-sm font-bold shadow">
+      تم النسخ بنجاح!
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      const ORDERS_STORAGE_KEY = 'queen_acc_orders_v1';
+      const SHELF_NOTES_STORAGE_KEY = 'queen_acc_shelf_notes_v1';
+      const SYNC_CONFIG_KEY = 'queen_acc_fb_sync_v1';
+
+      const DEFAULT_SYNC_CONFIG = {
+        databaseURL: '',
+        apiKey: '',
+        room: 'queen-orders-room'
+      };
+
+      let products = [];
+      let shelfNotes = [];
+      let syncConfig = { ...DEFAULT_SYNC_CONFIG };
+      let dbRef = null;
+      let isApplyingRemoteUpdate = false;
+
+      try {
+        const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) products = parsed;
+        }
+      } catch (e) {
+        products = [];
+      }
+
+      try {
+        const savedNotes = localStorage.getItem(SHELF_NOTES_STORAGE_KEY);
+        if (savedNotes) {
+          const parsedNotes = JSON.parse(savedNotes);
+          if (Array.isArray(parsedNotes)) shelfNotes = parsedNotes;
+        }
+      } catch (e) {
+        shelfNotes = [];
+      }
+
+      try {
+        const savedSync = localStorage.getItem(SYNC_CONFIG_KEY);
+        if (savedSync) {
+          const parsedSync = JSON.parse(savedSync);
+          if (parsedSync && typeof parsedSync === 'object') {
+            syncConfig = {
+              ...DEFAULT_SYNC_CONFIG,
+              ...parsedSync,
+              databaseURL: (parsedSync.databaseURL || '').trim()
+            };
+          }
+        }
+      } catch (e) {}
+
+      // DOM Elements - Sync
+      const syncStatusBadge = document.getElementById('syncStatusBadge');
+      const cloudSyncDesc = document.getElementById('cloudSyncDesc');
+      const toggleSyncPanelBtn = document.getElementById('toggleSyncPanelBtn');
+      const syncPanel = document.getElementById('syncPanel');
+      const fbDbUrlInput = document.getElementById('fbDbUrlInput');
+      const fbApiKeyInput = document.getElementById('fbApiKeyInput');
+      const syncRoomInput = document.getElementById('syncRoomInput');
+      const connectSyncBtn = document.getElementById('connectSyncBtn');
+      const disconnectSyncBtn = document.getElementById('disconnectSyncBtn');
+
+      // DOM Elements - Shelf Notes
+      const shelfNoteInput = document.getElementById('shelfNoteInput');
+      const addShelfNoteBtn = document.getElementById('addShelfNoteBtn');
+      const shelfNoteError = document.getElementById('shelfNoteError');
+      const shelfNotesList = document.getElementById('shelfNotesList');
+
+      // DOM Elements - Orders
+      const productInput = document.getElementById('productInput');
+      const productNoteInput = document.getElementById('productNoteInput');
+      const newQtyInput = document.getElementById('newQtyInput');
+      const decNewQtyBtn = document.getElementById('decNewQtyBtn');
+      const incNewQtyBtn = document.getElementById('incNewQtyBtn');
+      const addBtn = document.getElementById('addBtn');
+      const inputError = document.getElementById('inputError');
+      
+      const productsList = document.getElementById('productsList');
+      const emptyState = document.getElementById('emptyState');
+      const bottomActions = document.getElementById('bottomActions');
+      const copyBtn = document.getElementById('copyBtn');
+      const deleteOrderedBtn = document.getElementById('deleteOrderedBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const feedbackMsg = document.getElementById('feedbackMsg');
+
+      const totalCountEl = document.getElementById('totalCount');
+      const orderedCountEl = document.getElementById('orderedCount');
+      const totalPiecesCountEl = document.getElementById('totalPiecesCount');
+      const pendingCountEl = document.getElementById('pendingCount');
+
+      function saveLocalData() {
+        try {
+          localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(products));
+          localStorage.setItem(SHELF_NOTES_STORAGE_KEY, JSON.stringify(shelfNotes));
+        } catch (e) {}
+      }
+
+      function pushRemoteState() {
+        if (!dbRef || isApplyingRemoteUpdate) return;
+        try {
+          dbRef.set({
+            products: products,
+            shelfNotes: shelfNotes,
+            updatedAt: Date.now()
+          });
+        } catch (e) {}
+      }
+
+      function saveProducts() {
+        saveLocalData();
+        pushRemoteState();
+      }
+
+      function saveShelfNotes() {
+        saveLocalData();
+        pushRemoteState();
+      }
+
+      function updateSyncUI(connected) {
+        if (connected) {
+          syncStatusBadge.textContent = 'مزامنة مباشرة';
+          syncStatusBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-400/30 text-white border border-white/30';
+          cloudSyncDesc.textContent = `متصل بالغرفة: ${syncConfig.room || 'queen-orders-room'}`;
+        } else {
+          syncStatusBadge.textContent = 'وضع محلي';
+          syncStatusBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-white';
+          cloudSyncDesc.textContent = 'غير مفعّلة حالياً — البيانات محفوظة على هذا الجهاز فقط.';
+        }
+      }
+
+      function initFirebaseSync() {
+        const dbUrl = (syncConfig.databaseURL || '').trim();
+        const room = (syncConfig.room || 'queen-orders-room').trim().replace(/[^a-zA-Z0-9_-]/g, '_');
+
+        if (!dbUrl || typeof firebase === 'undefined') {
+          dbRef = null;
+          updateSyncUI(false);
+          return;
+        }
+
+        try {
+          const appName = 'queenAccessoriesSyncApp';
+          let appInstance = firebase.apps.find(a => a.name === appName);
+          if (!appInstance) {
+            appInstance = firebase.initializeApp({
+              apiKey: (syncConfig.apiKey || 'AIzaSyDummyKeyForPublicRTDB').trim(),
+              databaseURL: dbUrl
+            }, appName);
+          }
+
+          const database = firebase.database(appInstance);
+          dbRef = database.ref('queen_rooms/' + room);
+          updateSyncUI(true);
+
+          dbRef.on('value', (snapshot) => {
+            const data = snapshot.val();
+            if (!data) {
+              if (products.length > 0 || shelfNotes.length > 0) {
+                pushRemoteState();
+              }
+              return;
+            }
+            isApplyingRemoteUpdate = true;
+            if (Array.isArray(data.products)) {
+              products = data.products;
+            } else if (data.products && typeof data.products === 'object') {
+              products = Object.values(data.products);
+            } else {
+              products = [];
+            }
+
+            if (Array.isArray(data.shelfNotes)) {
+              shelfNotes = data.shelfNotes;
+            } else if (data.shelfNotes && typeof data.shelfNotes === 'object') {
+              shelfNotes = Object.values(data.shelfNotes);
+            } else {
+              shelfNotes = [];
+            }
+
+            saveLocalData();
+            renderShelfNotes();
+            render();
+            isApplyingRemoteUpdate = false;
+          }, () => {
+            updateSyncUI(false);
+            showFeedback('⚠️ تعذر الاتصال بقاعدة بيانات queen، تأكد من الرابط والصلاحيات.');
+          });
+        } catch (e) {
+          dbRef = null;
+          updateSyncUI(false);
+          showFeedback('⚠️ رابط قاعدة بيانات Firebase غير صحيح.');
+        }
+      }
+
+      function showFeedback(text) {
+        feedbackMsg.textContent = text;
+        feedbackMsg.classList.remove('hidden');
+        clearTimeout(window._fbTimer);
+        window._fbTimer = setTimeout(() => {
+          feedbackMsg.classList.add('hidden');
+        }, 2500);
+      }
+
+      function escapeHTML(str) {
+        return String(str).replace(/[&<>'"]/g, tag => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          "'": '&#39;',
+          '"': '&quot;'
+        }[tag] || tag));
+      }
+
+      function cleanNoteToProductName(noteText) {
+        return noteText
+          .replace(/^(شوف|شيك|راجع|افحص)\s+(رصيد\s+)?/i, '')
+          .replace(/\s*(ع\s*الرف|على\s*الرف|بالرف|في\s*الرف)$/i, '')
+          .trim() || noteText.trim();
+      }
+
+      function addShelfNote() {
+        const text = shelfNoteInput.value.trim();
+        if (!text) {
+          shelfNoteError.classList.remove('hidden');
+          shelfNoteInput.classList.add('border-rose-500');
+          shelfNoteInput.focus();
+          return;
+        }
+
+        shelfNoteError.classList.add('hidden');
+        shelfNoteInput.classList.remove('border-rose-500');
+
+        shelfNotes.unshift({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          text: text
+        });
+
+        shelfNoteInput.value = '';
+        saveShelfNotes();
+        renderShelfNotes();
+        shelfNoteInput.focus();
+      }
+
+      function renderShelfNotes() {
+        if (shelfNotes.length === 0) {
+          shelfNotesList.innerHTML = '<p class="text-xs text-slate-400 text-center py-1">لا توجد ملاحظات فحص رف حالياً.</p>';
+          return;
+        }
+
+        shelfNotesList.innerHTML = shelfNotes.map(note => `
+          <div data-note-id="${note.id}" class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="text-sm font-bold text-slate-800 break-words">
+              📌 ${escapeHTML(note.text)}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button 
+                type="button" 
+                data-note-action="order"
+                class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
+              >
+                + إضافة للطلبية
+              </button>
+              <button 
+                type="button" 
+                data-note-action="delete"
+                class="bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-700 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer"
+              >
+                رصيده كويس (حذف)
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function addProduct(customName, customQty, customNote) {
+        const name = (typeof customName === 'string' ? customName : productInput.value).trim();
+        if (!name) {
+          inputError.classList.remove('hidden');
+          productInput.classList.add('border-rose-500');
+          productInput.focus();
+          return false;
+        }
+
+        inputError.classList.add('hidden');
+        productInput.classList.remove('border-rose-500');
+
+        let qty = typeof customQty === 'number' ? customQty : parseInt(newQtyInput.value, 10);
+        if (isNaN(qty) || qty < 1) qty = 1;
+
+        const note = (typeof customNote === 'string' ? customNote : productNoteInput.value).trim();
+
+        products.unshift({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          name: name,
+          note: note,
+          qty: qty,
+          ordered: true
+        });
+
+        if (typeof customName !== 'string') {
+          productInput.value = '';
+          productNoteInput.value = '';
+          newQtyInput.value = '1';
+          productInput.focus();
+        }
+
+        saveProducts();
+        render();
+        return true;
+      }
+
+      function render() {
+        const total = products.length;
+        const orderedItems = products.filter(p => p.ordered);
+        const ordered = orderedItems.length;
+        const totalPieces = orderedItems.reduce((sum, p) => sum + (parseInt(p.qty, 10) || 1), 0);
+        const pending = total - ordered;
+
+        totalCountEl.textContent = total;
+        orderedCountEl.textContent = ordered;
+        totalPiecesCountEl.textContent = totalPieces;
+        pendingCountEl.textContent = pending;
+
+        if (total === 0) {
+          productsList.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          bottomActions.classList.add('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        bottomActions.classList.remove('hidden');
+
+        productsList.innerHTML = products.map(product => {
+          const isOrdered = Boolean(product.ordered);
+          const qty = product.qty || 1;
+          const noteVal = product.note || '';
+          const cardBg = isOrdered ? 'bg-emerald-50/90 border-emerald-300' : 'bg-white border-slate-200';
+          const titleStyle = isOrdered ? 'text-emerald-950 font-extrabold' : 'text-slate-800 font-bold';
+          const badgeHtml = isOrdered 
+            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-200 text-emerald-900">✓ تم الطلب</span>'
+            : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">لم يتم الطلب</span>';
+
+          const orderedBtnClass = isOrdered
+            ? 'bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-600 ring-offset-1'
+            : 'bg-slate-100 text-slate-600 hover:bg-emerald-100 hover:text-emerald-700';
+
+          const notOrderedBtnClass = !isOrdered
+            ? 'bg-rose-600 text-white shadow-sm ring-2 ring-rose-600 ring-offset-1'
+            : 'bg-slate-100 text-slate-600 hover:bg-rose-100 hover:text-rose-700';
+
+          return `
+            <div data-id="${product.id}" class="product-card ${cardBg} border-2 rounded-3xl p-4 shadow-sm transition-all">
+              <div class="flex items-start justify-between gap-3 mb-2.5">
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="text-base sm:text-lg ${titleStyle} break-words">${escapeHTML(product.name)}</h3>
+                    ${badgeHtml}
+                  </div>
+                </div>
+                <button 
+                  type="button"
+                  data-action="delete"
+                  title="حذف المنتج"
+                  class="text-slate-400 hover:text-rose-600 hover:bg-rose-50 p-1.5 rounded-xl transition shrink-0 cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Item Note Input Row -->
+              <div class="mb-3">
+                <div class="relative flex items-center">
+                  <span class="absolute right-3 text-xs text-slate-400 pointer-events-none">📝</span>
+                  <input 
+                    type="text" 
+                    value="${escapeHTML(noteVal)}" 
+                    placeholder="أضف ملاحظة للصنف (تظهر في الواتس)..." 
+                    data-action="input-note"
+                    class="w-full pr-8 pl-3 py-2 rounded-xl border border-slate-200 bg-white/90 text-xs sm:text-sm text-slate-700 font-semibold placeholder:font-normal placeholder:text-slate-400 focus:border-rose-400 focus:outline-none transition"
+                  >
+                </div>
+              </div>
+
+              <!-- Quantity Control Row -->
+              <div class="flex items-center justify-between bg-white/90 border border-slate-200 rounded-2xl px-3 py-2 mb-3">
+                <span class="text-xs font-bold text-slate-600">العدد المطلوب:</span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-action="dec-qty" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-lg flex items-center justify-center transition cursor-pointer">-</button>
+                  <input 
+                    type="number" 
+                    value="${qty}" 
+                    min="1" 
+                    data-action="input-qty"
+                    class="w-12 text-center font-extrabold text-slate-800 bg-slate-50 border border-slate-200 rounded-xl py-1 text-sm focus:border-rose-500 focus:outline-none"
+                  >
+                  <button type="button" data-action="inc-qty" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-lg flex items-center justify-center transition cursor-pointer">+</button>
+                </div>
+              </div>
+
+              <!-- Status Buttons -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <button 
+                  type="button"
+                  data-action="set-ordered"
+                  class="${orderedBtnClass} py-2.5 px-3 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>تم الطلب</span>
+                </button>
+
+                <button 
+                  type="button"
+                  data-action="set-not-ordered"
+                  class="${notOrderedBtnClass} py-2.5 px-3 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                  <span>لم يتم الطلب</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Sync Event Listeners
+      toggleSyncPanelBtn.addEventListener('click', () => {
+        fbDbUrlInput.value = syncConfig.databaseURL || '';
+        fbApiKeyInput.value = syncConfig.apiKey || '';
+        syncRoomInput.value = syncConfig.room || 'queen-orders-room';
+        syncPanel.classList.toggle('hidden');
+      });
+
+      connectSyncBtn.addEventListener('click', () => {
+        const urlVal = fbDbUrlInput.value.trim();
+        if (!urlVal) {
+          showFeedback('⚠️ أدخل رابط قاعدة بيانات Firebase لمشروع queen أولاً.');
+          fbDbUrlInput.focus();
+          return;
+        }
+        syncConfig = {
+          databaseURL: urlVal,
+          apiKey: fbApiKeyInput.value.trim(),
+          room: (syncRoomInput.value.trim() || 'queen-orders-room')
+        };
+        try {
+          localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+        } catch (e) {}
+        syncPanel.classList.add('hidden');
+        initFirebaseSync();
+        showFeedback('☁️ تم حفظ وتفعيل المزامنة لمشروع queen!');
+      });
+
+      disconnectSyncBtn.addEventListener('click', () => {
+        if (dbRef) {
+          try { dbRef.off(); } catch (e) {}
+        }
+        dbRef = null;
+        syncConfig = { ...DEFAULT_SYNC_CONFIG, databaseURL: '', room: 'queen-orders-room' };
+        try {
+          localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+        } catch (e) {}
+        updateSyncUI(false);
+        syncPanel.classList.add('hidden');
+        showFeedback('تم إيقاف المزامنة السحابية.');
+      });
+
+      // Shelf Notes Event Listeners
+      addShelfNoteBtn.addEventListener('click', addShelfNote);
+
+      shelfNoteInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addShelfNote();
+        }
+      });
+
+      shelfNoteInput.addEventListener('input', () => {
+        if (shelfNoteInput.value.trim()) {
+          shelfNoteError.classList.add('hidden');
+          shelfNoteInput.classList.remove('border-rose-500');
+        }
+      });
+
+      shelfNotesList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-note-action]');
+        if (!btn) return;
+        const row = btn.closest('[data-note-id]');
+        if (!row) return;
+        const noteId = Number(row.dataset.noteId);
+        const noteObj = shelfNotes.find(n => n.id === noteId);
+        if (!noteObj) return;
+
+        const action = btn.dataset.noteAction;
+        if (action === 'order') {
+          const cleanName = cleanNoteToProductName(noteObj.text);
+          shelfNotes = shelfNotes.filter(n => n.id !== noteId);
+          saveShelfNotes();
+          renderShelfNotes();
+          addProduct(cleanName, 1, '');
+          showFeedback(`✅ تم إضافة «${cleanName}» للطلبية`);
+        } else if (action === 'delete') {
+          shelfNotes = shelfNotes.filter(n => n.id !== noteId);
+          saveShelfNotes();
+          renderShelfNotes();
+          showFeedback('🗑️ تم حذف الملاحظة لأن الرصيد كويس');
+        }
+      });
+
+      // Orders Event Listeners
+      addBtn.addEventListener('click', () => addProduct());
+
+      productInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addProduct();
+        }
+      });
+
+      productNoteInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addProduct();
+        }
+      });
+
+      productInput.addEventListener('input', () => {
+        if (productInput.value.trim()) {
+          inputError.classList.add('hidden');
+          productInput.classList.remove('border-rose-500');
+        }
+      });
+
+      decNewQtyBtn.addEventListener('click', () => {
+        let val = parseInt(newQtyInput.value, 10) || 1;
+        if (val > 1) newQtyInput.value = val - 1;
+      });
+
+      incNewQtyBtn.addEventListener('click', () => {
+        let val = parseInt(newQtyInput.value, 10) || 1;
+        newQtyInput.value = val + 1;
+      });
+
+      productsList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const card = btn.closest('.product-card');
+        if (!card) return;
+        const id = Number(card.dataset.id);
+        const action = btn.dataset.action;
+
+        const product = products.find(p => p.id === id);
+        if (!product) return;
+
+        if (action === 'delete') {
+          products = products.filter(p => p.id !== id);
+        } else if (action === 'dec-qty') {
+          if ((product.qty || 1) > 1) product.qty = (product.qty || 1) - 1;
+        } else if (action === 'inc-qty') {
+          product.qty = (product.qty || 1) + 1;
+        } else if (action === 'set-ordered') {
+          product.ordered = true;
+        } else if (action === 'set-not-ordered') {
+          product.ordered = false;
+        }
+
+        saveProducts();
+        render();
+      });
+
+      productsList.addEventListener('input', (e) => {
+        const noteInput = e.target.closest('input[data-action="input-note"]');
+        if (!noteInput) return;
+        const card = noteInput.closest('.product-card');
+        if (!card) return;
+        const id = Number(card.dataset.id);
+        const product = products.find(p => p.id === id);
+        if (!product) return;
+
+        product.note = noteInput.value;
+        saveProducts();
+      });
+
+      productsList.addEventListener('change', (e) => {
+        const input = e.target.closest('input[data-action="input-qty"]');
+        if (!input) return;
+        const card = input.closest('.product-card');
+        if (!card) return;
+        const id = Number(card.dataset.id);
+        const product = products.find(p => p.id === id);
+        if (!product) return;
+
+        let val = parseInt(input.value, 10);
+        if (isNaN(val) || val < 1) val = 1;
+        product.qty = val;
+        saveProducts();
+        render();
+      });
+
+      copyBtn.addEventListener('click', () => {
+        const orderedItems = products.filter(p => p.ordered);
+        if (orderedItems.length === 0) {
+          showFeedback('⚠️ لا توجد منتجات محددة بـ «تم الطلب» لنسخها!');
+          return;
+        }
+
+        const totalPieces = orderedItems.reduce((sum, p) => sum + (parseInt(p.qty, 10) || 1), 0);
+        let text = '✨ *طلبية الإكسسوارات المطلوبة:* ✨\n\n';
+        orderedItems.forEach((item, index) => {
+          const itemNote = (item.note || '').trim();
+          const noteSuffix = itemNote ? ` — [ملاحظة: ${itemNote}]` : '';
+          text += `${index + 1}. ${item.name} — (العدد: ${item.qty || 1})${noteSuffix} ✅\n`;
+        });
+        text += `\n📦 إجمالي الأصناف: ${orderedItems.length} | إجمالي القطع: ${totalPieces}`;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showFeedback('✅ تم نسخ الطلبية بنجاح! يمكنك لصقها في الواتساب الآن.');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showFeedback('✅ تم نسخ الطلبية بنجاح! يمكنك لصقها في الواتساب الآن.');
+        } catch (err) {
+          showFeedback('❌ تعذر النسخ التلقائي.');
+        }
+        document.body.removeChild(textarea);
+      }
+
+      // Delete Ordered Items
+      deleteOrderedBtn.addEventListener('click', () => {
+        if (products.length === 0) return;
+        const orderedCount = products.filter(p => p.ordered).length;
+        if (orderedCount === 0) {
+          showFeedback('⚠️ لا توجد أصناف محددة بـ «تم الطلب» لحذفها.');
+          return;
+        }
+        products = products.filter(p => !p.ordered);
+        saveProducts();
+        render();
+        showFeedback(`🗑️ تم حذف ${orderedCount} من الأصناف التي تم طلبها.`);
+      });
+
+      // Reset All
+      resetBtn.addEventListener('click', () => {
+        if (products.length === 0) return;
+        const anyOrdered = products.some(p => p.ordered);
+        if (anyOrdered) {
+          products = products.map(p => ({ ...p, ordered: false }));
+          saveProducts();
+          render();
+          showFeedback('🔄 تم تصفير حالة جميع المنتجات إلى «لم يتم الطلب».');
+        } else {
+          showFeedback('ℹ️ جميع المنتجات حالتها «لم يتم الطلب» بالفعل.');
+        }
+      });
+
+      renderShelfNotes();
+      render();
+      initFirebaseSync();
+    })();
+  </script>
+</body>
+</html>
