@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طلبيات الإكسسوارات — Queen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fff8f5;
+      --bg-card: #ffffff;
+      --bg-soft-rose: #fff0f3;
+      --bg-soft-amber: #fffbeb;
+      --ink-main: #2b1922;
+      --ink-muted: #6e5360;
+      --rose-primary: #e11d48;
+      --rose-dark: #be123c;
+      --amber: #d97706;
+      --emerald: #059669;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --border: #f3dce2;
+      --shadow: 0 10px 28px rgba(190, 18, 60, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 54px 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #fff3f6 0%, var(--bg-cream) 220px, var(--bg-cream) 100%);
+      color: var(--ink-main);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 14px 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 55%, #9f1239 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 14px 30px rgba(190, 18, 60, 0.22);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .hero-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .status-badge.live {
+      background: #10b981;
+      border-color: #6ee7b7;
+      color: #fff;
+    }
+
+    .status-badge.local {
+      background: rgba(255, 251, 235, 0.95);
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sync-meta {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .sync-meta h2 {
+      margin: 0 0 2px;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .sync-meta p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      word-break: break-word;
+    }
+
+    .sync-manual-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #f3dce2;
+      display: none;
+    }
+
+    .sync-manual-box.open {
+      display: block;
+    }
+
+    .sync-manual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .sync-manual-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .sync-manual-actions .btn {
+      flex: 1 1 130px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background: var(--bg-soft-rose);
+      color: var(--rose-dark);
+      border: 1px solid #fecdd3;
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark));
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.22);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.2);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #22c55e, var(--whatsapp-dark));
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.22);
+    }
+
+    .btn-soft-danger {
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+    }
+
+    .btn-ghost {
+      background: #f8fafc;
+      color: var(--ink-muted);
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    .shelf-card {
+      background: var(--bg-soft-amber);
+      border-color: #fde68a;
+    }
+
+    .prep-card {
+      background: #ffffff;
+      border-color: #fecdd3;
+    }
+
+    .section-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .dot-amber {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f59e0b;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-rose {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose-primary);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-green {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--whatsapp);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .section-desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .input-with-mic {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .input-with-mic .input-field {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mic-btn {
+      width: 48px;
+      min-width: 48px;
+      border-radius: 13px;
+      border: 1.5px solid #fecdd3;
+      background: var(--bg-soft-rose);
+      color: var(--rose-dark);
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .shelf-card .mic-btn {
+      border-color: #fcd34d;
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .mic-btn:active {
+      transform: scale(0.96);
+    }
+
+    .mic-btn.recording {
+      background: var(--rose-primary);
+      border-color: var(--rose-dark);
+      color: #fff;
+      animation: pulseMic 1.1s infinite;
+    }
+
+    @keyframes pulseMic {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      70% { box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+
+    .input-field {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14.5px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid #e5d4da;
+      background: #fff;
+      color: var(--ink-main);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--rose-primary);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    }
+
+    .shelf-card .input-field:focus {
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+    }
+
+    .full-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .item-box {
+      background: #fff;
+      border: 1px solid #f3dce2;
+      border-radius: 14px;
+      padding: 12px 13px;
+      box-shadow: 0 3px 10px rgba(43, 25, 34, 0.04);
+    }
+
+    .item-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .item-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .item-name {
+      font-weight: 800;
+      font-size: 15px;
+      word-break: break-word;
+    }
+
+    .item-qty-chip {
+      background: var(--bg-soft-rose);
+      color: var(--rose-dark);
+      border: 1px solid #fecdd3;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .item-note-text {
+      width: 100%;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13px;
+      padding: 12px 6px 2px;
+      margin: 0;
+    }
+
+    .diag-box {
+      margin-top: 10px;
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #881337;
+      display: none;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .diag-box.show {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .form-grid-2 {
+        grid-template-columns: 1.5fr 1fr;
+      }
+    }
+
+    .prep-preview-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .prep-preview-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .prep-textarea {
+      width: 100%;
+      min-height: 150px;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink-main);
+      resize: vertical;
+      outline: none;
+    }
+
+    .prep-textarea:focus {
+      border-color: var(--whatsapp);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+    }
+
+    .prep-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .prep-actions .btn {
+      flex: 1 1 160px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1f1218;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      z-index: 999;
+      opacity: 0;
+      transition: transform 0.24s ease, opacity 0.24s ease;
+      max-width: 92vw;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 0 0 5px;
+      color: var(--ink-main);
+    }
+
+    .inline-edit-box {
+      background: #fff8f9;
+      border: 1px dashed #fda4af;
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-icon">✨</div>
+      <div class="hero-body">
+        <div class="hero-top">
+          <h1>طلبيات الإكسسوارات</h1>
+          <span id="statusBadge" class="status-badge local">
+            <span class="status-dot"></span>
+            <span id="statusText">وضع محلي</span>
+          </span>
+        </div>
+        <p>ملاحظات فحص الرف وتحديد ما يُطلب وما يُحذف</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="sync-bar">
+        <div class="sync-meta">
+          <h2>مزامنة القوائم بين الموبايلات</h2>
+          <p id="syncSubtext">أدخل رابط Firebase وكود الغرفة يدوياً لتفعيل المزامنة بين الأجهزة.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="toggleManualSyncBtn">⚙️ إعدادات المزامنة</button>
+      </div>
+
+      <div id="syncManualBox" class="sync-manual-box open">
+        <div class="sync-manual-grid">
+          <div>
+            <label class="field-label" for="dbUrlInput">رابط قاعدة بيانات Firebase (Database URL)</label>
+            <input
+              type="text"
+              inputmode="url"
+              id="dbUrlInput"
+              class="input-field"
+              dir="ltr"
+              placeholder="https://queen-8fab8-default-rtdb.europe-west1.firebasedatabase.app"
+            />
+          </div>
+          <div>
+            <label class="field-label" for="roomKeyInput">كود الغرفة المشتركة (Room Key)</label>
+            <input
+              type="text"
+              id="roomKeyInput"
+              class="input-field"
+              dir="ltr"
+              placeholder="queen-orders-room"
+            />
+          </div>
+        </div>
+        <div class="sync-manual-actions">
+          <button type="button" class="btn btn-rose btn-sm" id="saveSyncBtn">💾 حفظ وتوصيل المزامنة</button>
+          <button type="button" class="btn btn-outline btn-sm" id="syncNowBtn">🔄 مزامنة الآن</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="disconnectSyncBtn">إيقاف المزامنة</button>
+        </div>
+      </div>
+
+      <div id="diagBox" class="diag-box"></div>
+    </section>
+
+    <section class="card shelf-card">
+      <h2 class="section-title"><span class="dot-amber"></span> ملاحظة فحص الرصيد على الرف</h2>
+      <p class="section-desc">
+        اكتب اسم الصنف أو اضغط زر المايك للإملاء الصوتي لتذكر نفسك بفحص رصيده على الرف.
+      </p>
+      <form id="shelfNoteForm">
+        <div class="input-with-mic">
+          <input
+            type="text"
+            id="shelfNoteInput"
+            class="input-field"
+            placeholder="مثال: شوف رصيد الانسيال الذهبي ع الرف..."
+            autocomplete="off"
+          />
+          <button
+            type="button"
+            class="mic-btn"
+            data-mic-target="shelfNoteInput"
+            title="إدخال بالإملاء الصوتي"
+            aria-label="إدخال ملاحظة فحص الرف بالإملاء الصوتي"
+          >🎤</button>
+        </div>
+        <button type="submit" class="btn btn-amber full-btn">+ إضافة ملاحظة</button>
+      </form>
+      <div id="shelfNotesList" class="item-list"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title"><span class="dot-rose"></span> إضافة منتج جديد للطلبية</h2>
+      <p class="section-desc">
+        أضف الأصناف المطلوبة بالكتابة أو بالإملاء الصوتي، وعدّل اسم أي صنف أو كميته في أي وقت.
+      </p>
+      <form id="orderForm" class="form-grid">
+        <div class="form-grid form-grid-2">
+          <div class="input-with-mic">
+            <input
+              type="text"
+              id="orderNameInput"
+              class="input-field"
+              placeholder="اكتب اسم المنتج هنا (مثال: سلسلة ذهبي، خلخال...)"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              class="mic-btn"
+              data-mic-target="orderNameInput"
+              title="إدخال اسم المنتج بالإملاء الصوتي"
+              aria-label="إدخال اسم المنتج بالإملاء الصوتي"
+            >🎤</button>
+          </div>
+          <div class="input-with-mic">
+            <input
+              type="text"
+              id="orderQtyInput"
+              class="input-field"
+              placeholder="الكمية أو الملاحظة (اختياري)"
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              class="mic-btn"
+              data-mic-target="orderQtyInput"
+              title="إدخال الكمية بالإملاء الصوتي"
+              aria-label="إدخال الكمية بالإملاء الصوتي"
+            >🎤</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-rose full-btn">+ إضافة إلى الطلبية</button>
+      </form>
+      <div id="orderItemsList" class="item-list"></div>
+    </section>
+
+    <section class="card prep-card">
+      <div class="section-header-row">
+        <h2 class="section-title"><span class="dot-green"></span> تجهيز الطلبية وإرسالها على واتساب</h2>
+        <button type="button" class="btn btn-emerald btn-sm" id="prepareOrderBtn">تجهيز نص الطلبية</button>
+      </div>
+      <p class="section-desc">
+        جهّز رسالة الطلبية المرتبة من الأصناف المطلوبة حالياً، راجعها أو عدّلها، ثم أرسلها مباشرة إلى واتساب أو انسخها.
+      </p>
+
+      <div class="prep-preview-box">
+        <label class="prep-preview-label" for="whatsappOrderText">نص الطلبية الجاهز للإرسال:</label>
+        <textarea
+          id="whatsappOrderText"
+          class="prep-textarea"
+          placeholder="اضغط (تجهيز نص الطلبية) لتوليد نص الطلبية من الأصناف المطلوبة..."
+        ></textarea>
+        <div class="prep-actions">
+          <button type="button" class="btn btn-ghost" id="copyOrderBtn">📋 نسخ النص</button>
+          <button type="button" class="btn btn-whatsapp" id="sendWhatsappBtn">📲 إرسال على واتساب</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_CFG_KEY = "queen_orders_manual_sync_cfg_v4";
+      const STORAGE_DATA_PREFIX = "queen_rooms_manual_cache_v4_";
+
+      const state = {
+        dbUrl: "",
+        room: "",
+        products: [],
+        editingShelfId: null,
+        editingOrderId: null,
+        isLive: false,
+        hasReceivedRemoteOnce: false,
+        pollTimer: null
+      };
+
+      const el = {
+        statusBadge: document.getElementById("statusBadge"),
+        statusText: document.getElementById("statusText"),
+        syncSubtext: document.getElementById("syncSubtext"),
+        diagBox: document.getElementById("diagBox"),
+        toggleManualSyncBtn: document.getElementById("toggleManualSyncBtn"),
+        syncManualBox: document.getElementById("syncManualBox"),
+        dbUrlInput: document.getElementById("dbUrlInput"),
+        roomKeyInput: document.getElementById("roomKeyInput"),
+        saveSyncBtn: document.getElementById("saveSyncBtn"),
+        syncNowBtn: document.getElementById("syncNowBtn"),
+        disconnectSyncBtn: document.getElementById("disconnectSyncBtn"),
+        shelfNoteForm: document.getElementById("shelfNoteForm"),
+        shelfNoteInput: document.getElementById("shelfNoteInput"),
+        shelfNotesList: document.getElementById("shelfNotesList"),
+        orderForm: document.getElementById("orderForm"),
+        orderNameInput: document.getElementById("orderNameInput"),
+        orderQtyInput: document.getElementById("orderQtyInput"),
+        orderItemsList: document.getElementById("orderItemsList"),
+        prepareOrderBtn: document.getElementById("prepareOrderBtn"),
+        whatsappOrderText: document.getElementById("whatsappOrderText"),
+        copyOrderBtn: document.getElementById("copyOrderBtn"),
+        sendWhatsappBtn: document.getElementById("sendWhatsappBtn"),
+        toast: document.getElementById("toast")
+      };
+
+      function showToast(msg) {
+        if (!el.toast) return;
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          el.toast.classList.remove("show");
+        }, 2800);
+      }
+
+      function setDiag(msg) {
+        if (!el.diagBox) return;
+        if (!msg) {
+          el.diagBox.textContent = "";
+          el.diagBox.classList.remove("show");
+        } else {
+          el.diagBox.textContent = msg;
+          el.diagBox.classList.add("show");
+        }
+      }
+
+      function sanitizeRoom(room) {
+        return String(room || "").trim().replace(/[.#$[\]/]/g, "-");
+      }
+
+      function normalizeDbUrl(url) {
+        let cleaned = String(url || "").trim().replace(/\/+$/, "");
+        if (!cleaned) return "";
+        if (!/^https?:\/\//i.test(cleaned)) {
+          cleaned = "https://" + cleaned;
+        }
+        return cleaned;
+      }
+
+      function createId() {
+        return Date.now() + Math.floor(Math.random() * 1000);
+      }
+
+      function normalizeProduct(raw, fallbackKey) {
+        if (!raw || typeof raw !== "object") return null;
+        const name = String(raw.name || raw.title || "").trim();
+        if (!name) return null;
+        const qtyRaw =
+          raw.qty !== undefined && raw.qty !== null
+            ? raw.qty
+            : raw.quantity !== undefined
+            ? raw.quantity
+            : "";
+        return {
+          id: raw.id !== undefined ? raw.id : fallbackKey || createId(),
+          name,
+          note: raw.note !== undefined && raw.note !== null ? String(raw.note) : "",
+          ordered: Boolean(raw.ordered),
+          qty: qtyRaw
+        };
+      }
+
+      function normalizeProductsList(raw) {
+        if (Array.isArray(raw)) {
+          return raw.map((item, idx) => normalizeProduct(item, idx)).filter(Boolean);
+        }
+        if (raw && typeof raw === "object") {
+          return Object.entries(raw)
+            .map(([k, v]) => normalizeProduct(v, k))
+            .filter(Boolean);
+        }
+        return [];
+      }
+
+      function loadSavedConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CFG_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.dbUrl) state.dbUrl = normalizeDbUrl(parsed.dbUrl);
+          if (parsed && parsed.room) state.room = sanitizeRoom(parsed.room);
+        } catch (_) {}
+      }
+
+      function saveConfig(dbUrl, room) {
+        state.dbUrl = normalizeDbUrl(dbUrl);
+        state.room = sanitizeRoom(room);
+        try {
+          localStorage.setItem(
+            STORAGE_CFG_KEY,
+            JSON.stringify({
+              dbUrl: state.dbUrl,
+              room: state.room
+            })
+          );
+        } catch (_) {}
+      }
+
+      function getLocalCacheKey() {
+        return STORAGE_DATA_PREFIX + (state.room || "local");
+      }
+
+      function saveLocalCache() {
+        try {
+          localStorage.setItem(
+            getLocalCacheKey(),
+            JSON.stringify({
+              products: state.products,
+              updatedAt: Date.now()
+            })
+          );
+        } catch (_) {}
+      }
+
+      function loadLocalCache() {
+        try {
+          const raw = localStorage.getItem(getLocalCacheKey());
+          if (!raw) {
+            state.products = [];
+            return false;
+          }
+          const parsed = JSON.parse(raw);
+          state.products = normalizeProductsList(parsed.products);
+          return state.products.length > 0;
+        } catch (_) {
+          state.products = [];
+          return false;
+        }
+      }
+
+      function updateStatusUI(live, messageOverride) {
+        state.isLive = Boolean(live);
+        if (state.isLive) {
+          el.statusBadge.className = "status-badge live";
+          el.statusText.textContent = "مزامنة مباشرة";
+          el.syncSubtext.textContent =
+            messageOverride || `متصل بـ queen_rooms/${state.room}/products`;
+          setDiag("");
+        } else {
+          el.statusBadge.className = "status-badge local";
+          el.statusText.textContent = "وضع محلي";
+          el.syncSubtext.textContent =
+            messageOverride ||
+            (state.dbUrl && state.room
+              ? `وضع محلي — الغرفة: ${state.room}`
+              : "أدخل رابط Firebase وكود الغرفة يدوياً لتفعيل المزامنة بين الأجهزة.");
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getRestEndpoint(pathSuffix) {
+        return `${normalizeDbUrl(state.dbUrl)}/queen_rooms/${encodeURIComponent(sanitizeRoom(state.room))}/${pathSuffix}.json`;
+      }
+
+      function fetchJsonp(url) {
+        return new Promise((resolve, reject) => {
+          const cbName = "__queenFbCb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+          const script = document.createElement("script");
+          const sep = url.indexOf("?") === -1 ? "?" : "&";
+          const timeout = setTimeout(() => {
+            cleanup();
+            reject(new Error("انتهت مهلة الاتصال بقاعدة البيانات — تأكد من صحة رابط Firebase."));
+          }, 9000);
+
+          function cleanup() {
+            clearTimeout(timeout);
+            try {
+              delete window[cbName];
+            } catch (_) {
+              window[cbName] = undefined;
+            }
+            if (script && script.parentNode) {
+              script.parentNode.removeChild(script);
+            }
+          }
+
+          window[cbName] = (data) => {
+            cleanup();
+            if (data && typeof data === "object" && data.error) {
+              reject(new Error("Firebase: " + data.error));
+              return;
+            }
+            resolve(data);
+          };
+
+          script.src = `${url}${sep}callback=${cbName}&t=${Date.now()}`;
+          script.onerror = () => {
+            cleanup();
+            reject(new Error("تعذر الوصول إلى رابط Firebase؛ تحقق من الرابط وقواعد الأمان (Rules)."));
+          };
+          (document.head || document.documentElement).appendChild(script);
+        });
+      }
+
+      async function fetchRemoteProducts() {
+        const endpoint = getRestEndpoint("products");
+        try {
+          const res = await fetch(endpoint, { cache: "no-store" });
+          const data = await res.json();
+          if (res.ok && !(data && typeof data === "object" && data.error)) {
+            return data;
+          }
+          if (res.status === 401 || res.status === 403 || (data && data.error)) {
+            throw new Error("صلاحيات Firebase مقيدة (Rules) — اسمح بالقراءة والكتابة مؤقتاً للاختبار.");
+          }
+        } catch (err) {
+          if (String(err && err.message).includes("Rules")) {
+            throw err;
+          }
+        }
+        return await fetchJsonp(endpoint);
+      }
+
+      async function persistProducts() {
+        saveLocalCache();
+        renderAll();
+
+        if (!state.dbUrl || !state.room) return;
+
+        const productsEndpoint = getRestEndpoint("products");
+        const updatedAtEndpoint = getRestEndpoint("updatedAt");
+        const updatedAt = Date.now();
+
+        try {
+          const [pRes] = await Promise.all([
+            fetch(productsEndpoint, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(state.products)
+            }),
+            fetch(updatedAtEndpoint, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(updatedAt)
+            })
+          ]);
+          if (pRes && pRes.ok) {
+            updateStatusUI(true, `متصل بـ queen_rooms/${state.room}/products`);
+          }
+        } catch (_) {}
+      }
+
+      async function syncOnce(manualTrigger) {
+        const dbUrl = normalizeDbUrl(state.dbUrl);
+        const room = sanitizeRoom(state.room);
+        if (!dbUrl || !room) {
+          if (state.pollTimer) {
+            clearInterval(state.pollTimer);
+            state.pollTimer = null;
+          }
+          setDiag("");
+          updateStatusUI(false);
+          return;
+        }
+
+        try {
+          const rawVal = await fetchRemoteProducts();
+          const remoteList = normalizeProductsList(rawVal);
+
+          if (remoteList.length > 0) {
+            state.products = remoteList;
+            state.hasReceivedRemoteOnce = true;
+            saveLocalCache();
+            renderAll();
+          } else if (!state.hasReceivedRemoteOnce && state.products.length > 0) {
+            state.hasReceivedRemoteOnce = true;
+            await persistProducts();
+          } else if (state.hasReceivedRemoteOnce) {
+            state.products = [];
+            saveLocalCache();
+            renderAll();
+          } else {
+            renderAll();
+          }
+
+          updateStatusUI(true, `متصل بـ queen_rooms/${room}/products`);
+          if (manualTrigger) {
+            showToast("تم الربط والمزامنة بنجاح");
+          }
+        } catch (err) {
+          updateStatusUI(false, `وضع محلي — الغرفة: ${room}`);
+          setDiag(
+            err && err.message
+              ? err.message
+              : "تعذر الاتصال السحابي؛ تحقق من رابط Firebase وكود الغرفة."
+          );
+          if (manualTrigger) {
+            showToast("تعذر الربط — راجع التنبيه بالأسفل");
+          }
+        }
+      }
+
+      function startSyncLoop(manualTrigger) {
+        if (state.pollTimer) {
+          clearInterval(state.pollTimer);
+          state.pollTimer = null;
+        }
+        if (!state.dbUrl || !state.room) {
+          updateStatusUI(false);
+          return;
+        }
+        syncOnce(manualTrigger);
+        state.pollTimer = setInterval(() => syncOnce(false), 4500);
+      }
+
+      function bindTapAction(btn, handler) {
+        if (!btn) return;
+        let lastRun = 0;
+        const run = (e) => {
+          if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+          const now = Date.now();
+          if (now - lastRun < 350) return;
+          lastRun = now;
+          handler(e);
+        };
+        btn.addEventListener("click", run);
+        btn.addEventListener("touchend", run, { passive: false });
+      }
+
+      bindTapAction(el.toggleManualSyncBtn, () => {
+        el.syncManualBox.classList.toggle("open");
+      });
+
+      bindTapAction(el.saveSyncBtn, () => {
+        const rawUrl = normalizeDbUrl(el.dbUrlInput.value);
+        const rawRoom = sanitizeRoom(el.roomKeyInput.value);
+
+        if (!rawUrl) {
+          setDiag("أدخل رابط قاعدة بيانات Firebase أولاً.");
+          showToast("أدخل رابط قاعدة بيانات Firebase أولاً");
+          if (el.dbUrlInput) el.dbUrlInput.focus();
+          return;
+        }
+        if (!rawRoom) {
+          setDiag("أدخل كود الغرفة المشتركة أولاً.");
+          showToast("أدخل كود الغرفة المشتركة أولاً");
+          if (el.roomKeyInput) el.roomKeyInput.focus();
+          return;
+        }
+
+        el.dbUrlInput.value = rawUrl;
+        el.roomKeyInput.value = rawRoom;
+        saveConfig(rawUrl, rawRoom);
+        state.hasReceivedRemoteOnce = false;
+        loadLocalCache();
+        renderAll();
+        setDiag(`جاري الاتصال بـ ${rawUrl} (الغرفة: ${rawRoom})...`);
+        startSyncLoop(true);
+      });
+
+      bindTapAction(el.syncNowBtn, () => {
+        const rawUrl = normalizeDbUrl(el.dbUrlInput.value);
+        const rawRoom = sanitizeRoom(el.roomKeyInput.value);
+        if (!rawUrl || !rawRoom) {
+          setDiag("أدخل رابط Firebase وكود الغرفة ثم اضغط حفظ وتوصيل المزامنة.");
+          showToast("أدخل رابط Firebase وكود الغرفة أولاً");
+          return;
+        }
+        el.dbUrlInput.value = rawUrl;
+        el.roomKeyInput.value = rawRoom;
+        saveConfig(rawUrl, rawRoom);
+        state.hasReceivedRemoteOnce = false;
+        loadLocalCache();
+        renderAll();
+        setDiag(`جاري المزامنة مع ${rawRoom}...`);
+        startSyncLoop(true);
+      });
+
+      bindTapAction(el.disconnectSyncBtn, () => {
+        if (state.pollTimer) {
+          clearInterval(state.pollTimer);
+          state.pollTimer = null;
+        }
+        saveConfig("", "");
+        el.dbUrlInput.value = "";
+        el.roomKeyInput.value = "";
+        state.hasReceivedRemoteOnce = false;
+        loadLocalCache();
+        renderAll();
+        setDiag("");
+        updateStatusUI(false, "تم إيقاف المزامنة السحابية — الوضع المحلي نشط");
+        showToast("تم إيقاف المزامنة السحابية");
+      });
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let activeRecognition = null;
+      let activeMicBtn = null;
+
+      function stopActiveDictation() {
+        if (activeRecognition) {
+          try {
+            activeRecognition.stop();
+          } catch (_) {}
+          activeRecognition = null;
+        }
+        if (activeMicBtn) {
+          activeMicBtn.classList.remove("recording");
+          activeMicBtn.textContent = "🎤";
+          activeMicBtn = null;
+        }
+      }
+
+      function startDictationForInput(targetInputId, btn) {
+        const targetInput = document.getElementById(targetInputId);
+        if (!targetInput) return;
+
+        if (!SpeechRecognition) {
+          targetInput.focus();
+          showToast("المتصفح لا يدعم المايك مباشرة؛ استخدم مايك لوحة المفاتيح");
+          return;
+        }
+
+        if (activeMicBtn === btn) {
+          stopActiveDictation();
+          return;
+        }
+
+        stopActiveDictation();
+
+        const recognition = new SpeechRecognition();
+        recognition.lang = "ar-EG";
+        recognition.interimResults = true;
+        recognition.continuous = false;
+        recognition.maxAlternatives = 1;
+
+        const baseValue = targetInput.value.trim();
+        activeRecognition = recognition;
+        activeMicBtn = btn;
+        btn.classList.add("recording");
+        btn.textContent = "⏹️";
+        targetInput.focus();
+        showToast("تحدث الآن...");
+
+        recognition.onresult = (event) => {
+          let spoken = "";
+          for (let i = 0; i < event.results.length; i++) {
+            spoken += event.results[i][0].transcript;
+          }
+          spoken = spoken.trim();
+          targetInput.value = baseValue ? `${baseValue} ${spoken}` : spoken;
+        };
+
+        recognition.onerror = (event) => {
+          if (event.error === "not-allowed") {
+            showToast("يرجى السماح بصلاحية الميكروفون في المتصفح");
+          } else if (event.error !== "aborted") {
+            showToast("لم يتم التقاط الصوت، حاول مرة أخرى");
+          }
+          stopActiveDictation();
+        };
+
+        recognition.onend = () => {
+          stopActiveDictation();
+        };
+
+        try {
+          recognition.start();
+        } catch (_) {
+          stopActiveDictation();
+          showToast("تعذر تشغيل الميكروفون حالياً");
+        }
+      }
+
+      document.addEventListener("click", (e) => {
+        const micBtn = e.target.closest("button[data-mic-target]");
+        if (!micBtn) return;
+        startDictationForInput(micBtn.dataset.micTarget, micBtn);
+      });
+
+      function getShelfItems() {
+        return state.products.filter((p) => !p.ordered);
+      }
+
+      function getOrderItems() {
+        return state.products.filter((p) => Boolean(p.ordered));
+      }
+
+      function buildOrderMessage() {
+        const orderItems = getOrderItems();
+        if (!orderItems.length) return "";
+
+        const lines = orderItems.map((item, idx) => {
+          const qtyPart =
+            item.qty !== "" && item.qty !== undefined && item.qty !== null
+              ? ` — الكمية: ${item.qty}`
+              : "";
+          const notePart = item.note ? ` (${item.note})` : "";
+          return `${idx + 1}. ${item.name}${qtyPart}${notePart}`;
+        });
+
+        return `✨ طلبية جديدة — Queen ✨
+
+${lines.join("
+")}`;
+      }
+
+      function renderShelfNotes() {
+        const shelfItems = getShelfItems();
+        if (!shelfItems.length) {
+          el.shelfNotesList.innerHTML = `<p class="empty-msg">لا توجد ملاحظات فحص رف حالياً.</p>`;
+          return;
+        }
+
+        el.shelfNotesList.innerHTML = shelfItems
+          .map((note) => {
+            const isEditing = state.editingShelfId === String(note.id);
+            return `
+              <div class="item-box">
+                <div class="item-row-top">
+                  <div class="item-name-wrap">
+                    <span>📌</span>
+                    <span class="item-name">${escapeHtml(note.name)}</span>
+                    ${
+                      note.qty !== "" && note.qty !== undefined && note.qty !== null
+                        ? `<span class="item-qty-chip">الكمية: ${escapeHtml(note.qty)}</span>`
+                        : ""
+                    }
+                    ${note.note ? `<span class="item-note-text">${escapeHtml(note.note)}</span>` : ""}
+                  </div>
+                </div>
+                <div class="item-actions">
+                  <button type="button" class="btn btn-emerald btn-sm" data-action="move-to-order" data-id="${escapeHtml(note.id)}">+ إضافة للطلبية</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-action="edit-shelf" data-id="${escapeHtml(note.id)}">✏️ تعديل الاسم</button>
+                  <button type="button" class="btn btn-soft-danger btn-sm" data-action="delete-item" data-id="${escapeHtml(note.id)}">رصيده كويس (حذف)</button>
+                </div>
+                ${
+                  isEditing
+                    ? `
+                      <div class="inline-edit-box">
+                        <div class="input-with-mic">
+                          <input
+                            type="text"
+                            class="input-field"
+                            id="editShelfInput_${escapeHtml(note.id)}"
+                            value="${escapeHtml(note.name)}"
+                            placeholder="اكتب اسم الصنف الجديد..."
+                          />
+                          <button
+                            type="button"
+                            class="mic-btn"
+                            data-mic-target="editShelfInput_${escapeHtml(note.id)}"
+                            title="تعديل بالإملاء الصوتي"
+                            aria-label="تعديل اسم الصنف بالإملاء الصوتي"
+                          >🎤</button>
+                        </div>
+                        <div class="item-actions">
+                          <button type="button" class="btn btn-emerald btn-sm" data-action="save-shelf-edit" data-id="${escapeHtml(note.id)}">حفظ الاسم</button>
+                          <button type="button" class="btn btn-ghost btn-sm" data-action="cancel-edit">إلغاء</button>
+                        </div>
+                      </div>
+                    `
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function renderOrderItems() {
+        const orderItems = getOrderItems();
+        if (!orderItems.length) {
+          el.orderItemsList.innerHTML = `<p class="empty-msg">قائمة الطلبية فارغة حالياً.</p>`;
+          return;
+        }
+
+        el.orderItemsList.innerHTML = orderItems
+          .map((item) => {
+            const isEditing = state.editingOrderId === String(item.id);
+            const qtyText =
+              item.qty !== "" && item.qty !== undefined && item.qty !== null ? String(item.qty) : "";
+            return `
+              <div class="item-box">
+                <div class="item-row-top">
+                  <div class="item-name-wrap">
+                    <span>🛍️</span>
+                    <span class="item-name">${escapeHtml(item.name)}</span>
+                    ${qtyText ? `<span class="item-qty-chip">${escapeHtml(qtyText)}</span>` : ""}
+                    ${item.note ? `<span class="item-note-text">${escapeHtml(item.note)}</span>` : ""}
+                  </div>
+                </div>
+                <div class="item-actions">
+                  <button type="button" class="btn btn-outline btn-sm" data-action="edit-order" data-id="${escapeHtml(item.id)}">✏️ تعديل الاسم</button>
+                  <button type="button" class="btn btn-soft-danger btn-sm" data-action="delete-item" data-id="${escapeHtml(item.id)}">حذف</button>
+                </div>
+                ${
+                  isEditing
+                    ? `
+                      <div class="inline-edit-box">
+                        <div class="input-with-mic">
+                          <input
+                            type="text"
+                            class="input-field"
+                            id="editOrderName_${escapeHtml(item.id)}"
+                            value="${escapeHtml(item.name)}"
+                            placeholder="اسم الصنف الجديد..."
+                          />
+                          <button
+                            type="button"
+                            class="mic-btn"
+                            data-mic-target="editOrderName_${escapeHtml(item.id)}"
+                            title="تعديل الاسم بالإملاء الصوتي"
+                            aria-label="تعديل الاسم بالإملاء الصوتي"
+                          >🎤</button>
+                        </div>
+                        <div class="input-with-mic">
+                          <input
+                            type="text"
+                            class="input-field"
+                            id="editOrderQty_${escapeHtml(item.id)}"
+                            value="${escapeHtml(qtyText)}"
+                            placeholder="الكمية أو الملاحظة (اختياري)"
+                          />
+                          <button
+                            type="button"
+                            class="mic-btn"
+                            data-mic-target="editOrderQty_${escapeHtml(item.id)}"
+                            title="تعديل الكمية بالإملاء الصوتي"
+                            aria-label="تعديل الكمية بالإملاء الصوتي"
+                          >🎤</button>
+                        </div>
+                        <div class="item-actions">
+                          <button type="button" class="btn btn-emerald btn-sm" data-action="save-order-edit" data-id="${escapeHtml(item.id)}">حفظ التعديل</button>
+                          <button type="button" class="btn btn-ghost btn-sm" data-action="cancel-edit">إلغاء</button>
+                        </div>
+                      </div>
+                    `
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function renderAll() {
+        renderShelfNotes();
+        renderOrderItems();
+      }
+
+      el.shelfNoteForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        stopActiveDictation();
+        const name = el.shelfNoteInput.value.trim();
+        if (!name) {
+          showToast("اكتب اسم الصنف أو أمليه صوتياً أولاً");
+          return;
+        }
+        state.products.unshift({
+          id: createId(),
+          name,
+          note: "",
+          ordered: false,
+          qty: ""
+        });
+        el.shelfNoteInput.value = "";
+        await persistProducts();
+        showToast("تمت إضافة ملاحظة الفحص");
+      });
+
+      el.orderForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        stopActiveDictation();
+        const name = el.orderNameInput.value.trim();
+        const qtyRaw = el.orderQtyInput.value.trim();
+        if (!name) {
+          showToast("اكتب اسم المنتج أو أمليه صوتياً أولاً");
+          return;
+        }
+        const parsedQty =
+          qtyRaw !== "" && !Number.isNaN(Number(qtyRaw)) ? Number(qtyRaw) : qtyRaw;
+        state.products.unshift({
+          id: createId(),
+          name,
+          note: "",
+          ordered: true,
+          qty: parsedQty
+        });
+        el.orderNameInput.value = "";
+        el.orderQtyInput.value = "";
+        await persistProducts();
+        showToast("تمت الإضافة إلى الطلبية");
+      });
+
+      el.shelfNotesList.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === "edit-shelf") {
+          stopActiveDictation();
+          state.editingShelfId = id;
+          state.editingOrderId = null;
+          renderAll();
+          const inp = document.getElementById(`editShelfInput_${id}`);
+          if (inp) inp.focus();
+        } else if (action === "cancel-edit") {
+          stopActiveDictation();
+          state.editingShelfId = null;
+          renderAll();
+        } else if (action === "save-shelf-edit") {
+          stopActiveDictation();
+          const inp = document.getElementById(`editShelfInput_${id}`);
+          const newName = inp ? inp.value.trim() : "";
+          if (!newName) {
+            showToast("اسم الصنف لا يمكن أن يكون فارغاً");
+            return;
+          }
+          state.products = state.products.map((p) =>
+            String(p.id) === id ? { ...p, name: newName } : p
+          );
+          state.editingShelfId = null;
+          await persistProducts();
+          showToast("تم تحديث اسم الصنف");
+        } else if (action === "move-to-order") {
+          state.products = state.products.map((p) =>
+            String(p.id) === id ? { ...p, ordered: true, qty: p.qty || 1 } : p
+          );
+          await persistProducts();
+          showToast("تم نقل الصنف إلى الطلبية");
+        } else if (action === "delete-item") {
+          state.products = state.products.filter((p) => String(p.id) !== id);
+          await persistProducts();
+          showToast("تم حذف الصنف");
+        }
+      });
+
+      el.orderItemsList.addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+
+        if (action === "edit-order") {
+          stopActiveDictation();
+          state.editingOrderId = id;
+          state.editingShelfId = null;
+          renderAll();
+          const inp = document.getElementById(`editOrderName_${id}`);
+          if (inp) inp.focus();
+        } else if (action === "cancel-edit") {
+          stopActiveDictation();
+          state.editingOrderId = null;
+          renderAll();
+        } else if (action === "save-order-edit") {
+          stopActiveDictation();
+          const nameInp = document.getElementById(`editOrderName_${id}`);
+          const qtyInp = document.getElementById(`editOrderQty_${id}`);
+          const newName = nameInp ? nameInp.value.trim() : "";
+          const qtyRaw = qtyInp ? qtyInp.value.trim() : "";
+          if (!newName) {
+            showToast("اسم المنتج لا يمكن أن يكون فارغاً");
+            return;
+          }
+          const parsedQty =
+            qtyRaw !== "" && !Number.isNaN(Number(qtyRaw)) ? Number(qtyRaw) : qtyRaw;
+          state.products = state.products.map((p) =>
+            String(p.id) === id ? { ...p, name: newName, qty: parsedQty } : p
+          );
+          state.editingOrderId = null;
+          await persistProducts();
+          showToast("تم حفظ تعديل الصنف");
+        } else if (action === "delete-item") {
+          state.products = state.products.filter((p) => String(p.id) !== id);
+          await persistProducts();
+          showToast("تم حذف الصنف من الطلبية");
+        }
+      });
+
+      el.prepareOrderBtn.addEventListener("click", () => {
+        const msg = buildOrderMessage();
+        if (!msg) {
+          showToast("لا توجد أصناف في الطلبية لتجهيزها");
+          return;
+        }
+        el.whatsappOrderText.value = msg;
+        showToast("تم تجهيز نص الطلبية");
+      });
+
+      el.copyOrderBtn.addEventListener("click", async () => {
+        let text = el.whatsappOrderText.value.trim();
+        if (!text) {
+          text = buildOrderMessage();
+          if (text) el.whatsappOrderText.value = text;
+        }
+        if (!text) {
+          showToast("لا يوجد نص طلبية لنسخه");
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("تم نسخ نص الطلبية");
+        } catch (_) {
+          el.whatsappOrderText.select();
+          document.execCommand("copy");
+          showToast("تم نسخ نص الطلبية");
+        }
+      });
+
+      el.sendWhatsappBtn.addEventListener("click", () => {
+        let text = el.whatsappOrderText.value.trim();
+        if (!text) {
+          text = buildOrderMessage();
+          if (text) el.whatsappOrderText.value = text;
+        }
+        if (!text) {
+          showToast("أضف أصنافاً للطلبية أو جهّز النص أولاً");
+          return;
+        }
+        const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      loadSavedConfig();
+      el.dbUrlInput.value = state.dbUrl;
+      el.roomKeyInput.value = state.room;
+      loadLocalCache();
+      renderAll();
+
+      if (state.dbUrl && state.room) {
+        startSyncLoop(false);
+      } else {
+        updateStatusUI(false);
+      }
+    })();
+  </script>
+</body>
+</html>
