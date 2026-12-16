@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>طلبيات الإكسسوارات — Queen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fff8f5;
+      --bg-card: #ffffff;
+      --bg-soft-rose: #fff0f3;
+      --bg-soft-amber: #fffbeb;
+      --ink-main: #2b1922;
+      --ink-muted: #6e5360;
+      --rose-primary: #e11d48;
+      --rose-dark: #be123c;
+      --coral: #fb7185;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --emerald: #059669;
+      --emerald-bg: #d1fae5;
+      --border: #f3dce2;
+      --shadow: 0 10px 28px rgba(190, 18, 60, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 48px 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #fff3f6 0%, var(--bg-cream) 220px, var(--bg-cream) 100%);
+      color: var(--ink-main);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px 14px 0;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 55%, #9f1239 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 14px 30px rgba(190, 18, 60, 0.22);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .hero-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .status-badge.live {
+      background: #10b981;
+      border-color: #6ee7b7;
+      color: #fff;
+    }
+
+    .status-badge.local {
+      background: rgba(255, 251, 235, 0.95);
+      color: #92400e;
+      border-color: #fde68a;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sync-meta h2 {
+      margin: 0 0 2px;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .sync-meta p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      word-break: break-word;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background: var(--bg-soft-rose);
+      color: var(--rose-dark);
+      border: 1px solid #fecdd3;
+    }
+
+    .btn-rose {
+      background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark));
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.22);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.2);
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-soft-danger {
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+    }
+
+    .btn-ghost {
+      background: #f8fafc;
+      color: var(--ink-muted);
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    .shelf-card {
+      background: var(--bg-soft-amber);
+      border-color: #fde68a;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 6px;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .dot-amber {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f59e0b;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-rose {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose-primary);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .section-desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .input-field {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14.5px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1.5px solid #e5d4da;
+      background: #fff;
+      color: var(--ink-main);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--rose-primary);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+    }
+
+    .shelf-card .input-field:focus {
+      border-color: #d97706;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+    }
+
+    .full-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 16px;
+      font-size: 14.5px;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .item-box {
+      background: #fff;
+      border: 1px solid #f3dce2;
+      border-radius: 14px;
+      padding: 12px 13px;
+      box-shadow: 0 3px 10px rgba(43, 25, 34, 0.04);
+    }
+
+    .item-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .item-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-weight: 800;
+      font-size: 15px;
+      word-break: break-word;
+    }
+
+    .item-qty-chip {
+      background: var(--bg-soft-rose);
+      color: var(--rose-dark);
+      border: 1px solid #fecdd3;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 13px;
+      padding: 12px 6px 2px;
+      margin: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .form-grid-2 {
+        grid-template-columns: 1.5fr 1fr;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1f1218;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      z-index: 999;
+      opacity: 0;
+      transition: transform 0.24s ease, opacity 0.24s ease;
+      max-width: 92vw;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 12, 18, 0.52);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 460px;
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-card p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 10px 0 5px;
+      color: var(--ink-main);
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .inline-edit-box {
+      background: #fff8f9;
+      border: 1px dashed #fda4af;
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-icon">✨</div>
+      <div class="hero-body">
+        <div class="hero-top">
+          <h1>طلبيات الإكسسوارات</h1>
+          <span id="statusBadge" class="status-badge local">
+            <span class="status-dot"></span>
+            <span id="statusText">وضع محلي</span>
+          </span>
+        </div>
+        <p>ملاحظات فحص الرف وتحديد ما يُطلب وما يُحذف</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="sync-bar">
+        <div class="sync-meta">
+          <h2>مزامنة القوائم بين الموبايلات</h2>
+          <p id="syncSubtext">جاري الاتصال التلقائي بالغرفة: queen-orders-room...</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="openSyncModalBtn">إعداد المزامنة</button>
+      </div>
+    </section>
+
+    <section class="card shelf-card">
+      <h2 class="section-title"><span class="dot-amber"></span> ملاحظة فحص الرصيد على الرف</h2>
+      <p class="section-desc">
+        اكتب اسم الصنف هنا لتذكر نفسك بفحص رصيده على الرف؛ إن احتجت طلبه أضفه للطلبية، وإن وجدت رصيده كويس احذفه.
+      </p>
+      <form id="shelfNoteForm">
+        <input
+          type="text"
+          id="shelfNoteInput"
+          class="input-field"
+          placeholder="مثال: شوف رصيد الانسيال الذهبي ع الرف..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-amber full-btn">+ إضافة ملاحظة</button>
+      </form>
+      <div id="shelfNotesList" class="item-list"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title"><span class="dot-rose"></span> إضافة منتج جديد للطلبية</h2>
+      <p class="section-desc">
+        أضف الأصناف المطلوبة للطلبية مباشرة، ويمكنك تعديل اسم أي صنف أو كميته في أي وقت مع مزامنة فورية.
+      </p>
+      <form id="orderForm" class="form-grid">
+        <div class="form-grid form-grid-2">
+          <input
+            type="text"
+            id="orderNameInput"
+            class="input-field"
+            placeholder="اكتب اسم المنتج هنا (مثال: سلسلة ذهبي، خلخال...)"
+            autocomplete="off"
+          />
+          <input
+            type="text"
+            id="orderQtyInput"
+            class="input-field"
+            placeholder="الكمية أو الملاحظة (اختياري)"
+            autocomplete="off"
+          />
+        </div>
+        <button type="submit" class="btn btn-rose full-btn">+ إضافة إلى الطلبية</button>
+      </form>
+      <div id="orderItemsList" class="item-list"></div>
+    </section>
+  </div>
+
+  <!-- نافذة إعداد المزامنة -->
+  <div id="syncModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-card">
+      <h3 id="syncModalTitle">إعداد المزامنة المباشرة (Firebase)</h3>
+      <p>البيانات مضبوطة تلقائياً على قاعدة بيانات Queen وغرفة المزامنة المشتركة.</p>
+
+      <label class="field-label" for="dbUrlInput">رابط قاعدة بيانات Firebase</label>
+      <input
+        type="url"
+        id="dbUrlInput"
+        class="input-field"
+        dir="ltr"
+        placeholder="https://queen-8fab8-default-rtdb.europe-west1.firebasedatabase.app"
+      />
+
+      <label class="field-label" for="roomKeyInput">كود الغرفة المشتركة</label>
+      <input
+        type="text"
+        id="roomKeyInput"
+        class="input-field"
+        dir="ltr"
+        placeholder="queen-orders-room"
+      />
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost btn-sm" id="resetDefaultSyncBtn">استعادة الافتراضي</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeSyncModalBtn">إلغاء</button>
+        <button type="button" class="btn btn-rose btn-sm" id="saveSyncBtn">حفظ وتفعيل المزامنة</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      onValue,
+      off
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // الإعدادات المدمجة افتراضياً لضمان المزامنة التلقائية بين الأجهزة
+    const DEFAULT_DB_URL = "https://queen-8fab8-default-rtdb.europe-west1.firebasedatabase.app";
+    const DEFAULT_ROOM = "queen-orders-room";
+    const STORAGE_CFG_KEY = "queen_orders_sync_cfg_v1";
+    const STORAGE_DATA_PREFIX = "queen_orders_local_v1_";
+
+    const state = {
+      dbUrl: DEFAULT_DB_URL,
+      room: DEFAULT_ROOM,
+      shelfNotes: [],
+      orderItems: [],
+      editingShelfId: null,
+      editingOrderId: null,
+      isLive: false,
+      activeRef: null,
+      firebaseApp: null
+    };
+
+    const el = {
+      statusBadge: document.getElementById("statusBadge"),
+      statusText: document.getElementById("statusText"),
+      syncSubtext: document.getElementById("syncSubtext"),
+      openSyncModalBtn: document.getElementById("openSyncModalBtn"),
+      syncModal: document.getElementById("syncModal"),
+      closeSyncModalBtn: document.getElementById("closeSyncModalBtn"),
+      resetDefaultSyncBtn: document.getElementById("resetDefaultSyncBtn"),
+      saveSyncBtn: document.getElementById("saveSyncBtn"),
+      dbUrlInput: document.getElementById("dbUrlInput"),
+      roomKeyInput: document.getElementById("roomKeyInput"),
+      shelfNoteForm: document.getElementById("shelfNoteForm"),
+      shelfNoteInput: document.getElementById("shelfNoteInput"),
+      shelfNotesList: document.getElementById("shelfNotesList"),
+      orderForm: document.getElementById("orderForm"),
+      orderNameInput: document.getElementById("orderNameInput"),
+      orderQtyInput: document.getElementById("orderQtyInput"),
+      orderItemsList: document.getElementById("orderItemsList"),
+      toast: document.getElementById("toast")
+    };
+
+    function showToast(msg) {
+      el.toast.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function sanitizeRoom(room) {
+      const cleaned = String(room || "").trim().replace(/[.#$[\]/]/g, "-");
+      return cleaned || DEFAULT_ROOM;
+    }
+
+    function normalizeDbUrl(url) {
+      return String(url || "").trim().replace(/\/+$/, "");
+    }
+
+    function loadSavedConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_CFG_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.dbUrl) state.dbUrl = normalizeDbUrl(parsed.dbUrl);
+        if (parsed && parsed.room) state.room = sanitizeRoom(parsed.room);
+      } catch (_) {}
+    }
+
+    function saveConfig(dbUrl, room) {
+      state.dbUrl = normalizeDbUrl(dbUrl) || DEFAULT_DB_URL;
+      state.room = sanitizeRoom(room);
+      try {
+        localStorage.setItem(STORAGE_CFG_KEY, JSON.stringify({
+          dbUrl: state.dbUrl,
+          room: state.room
+        }));
+      } catch (_) {}
+    }
+
+    function getLocalCacheKey() {
+      return STORAGE_DATA_PREFIX + state.room;
+    }
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(getLocalCacheKey(), JSON.stringify({
+          shelfNotes: state.shelfNotes,
+          orderItems: state.orderItems,
+          updatedAt: Date.now()
+        }));
+      } catch (_) {}
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(getLocalCacheKey());
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        state.shelfNotes = Array.isArray(parsed.shelfNotes) ? parsed.shelfNotes : [];
+        state.orderItems = Array.isArray(parsed.orderItems) ? parsed.orderItems : [];
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function updateStatusUI(live, messageOverride) {
+      state.isLive = Boolean(live);
+      if (state.isLive) {
+        el.statusBadge.className = "status-badge live";
+        el.statusText.textContent = "مزامنة مباشرة";
+        el.syncSubtext.textContent = messageOverride || `متصل بالغرفة: ${state.room}`;
+      } else {
+        el.statusBadge.className = "status-badge local";
+        el.statusText.textContent = "وضع محلي";
+        el.syncSubtext.textContent = messageOverride || `غير مفعّلة حالياً — الغرفة: ${state.room}`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function createId() {
+      return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+    }
+
+    async function persistState() {
+      saveLocalCache();
+      renderAll();
+
+      if (!state.dbUrl || !state.room) return;
+
+      const payload = {
+        shelfNotes: state.shelfNotes,
+        orderItems: state.orderItems,
+        updatedAt: Date.now()
+      };
+
+      if (state.activeRef) {
+        try {
+          await set(state.activeRef, payload);
+          updateStatusUI(true, `متصل بالغرفة: ${state.room}`);
+          return;
+        } catch (_) {}
+      }
+
+      // احتياطي عبر REST API في حال تعثر اتصال SDK المباشر
+      try {
+        const endpoint = `${state.dbUrl}/rooms/${encodeURIComponent(state.room)}.json`;
+        const res = await fetch(endpoint, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          updateStatusUI(true, `متصل بالغرفة: ${state.room}`);
+        }
+      } catch (_) {}
+    }
+
+    async function connectFirebaseSync() {
+      if (state.activeRef) {
+        off(state.activeRef);
+        state.activeRef = null;
+      }
+
+      const dbUrl = normalizeDbUrl(state.dbUrl);
+      const room = sanitizeRoom(state.room);
+      if (!dbUrl) {
+        updateStatusUI(false);
+        return;
+      }
+
+      try {
+        const appName = "queen_sync_app_" + room;
+        const existing = getApps().find((a) => a.name === appName);
+        if (existing) {
+          await deleteApp(existing);
+        }
+        const app = initializeApp({ databaseURL: dbUrl }, appName);
+        const db = getDatabase(app, dbUrl);
+        const roomRef = ref(db, `rooms/${room}`);
+        state.activeRef = roomRef;
+
+        onValue(
+          roomRef,
+          (snapshot) => {
+            const val = snapshot.val();
+            if (val && typeof val === "object") {
+              state.shelfNotes = Array.isArray(val.shelfNotes) ? val.shelfNotes : [];
+              state.orderItems = Array.isArray(val.orderItems) ? val.orderItems : [];
+              saveLocalCache();
+              renderAll();
+            } else if (!loadLocalCache()) {
+              state.shelfNotes = [];
+              state.orderItems = [];
+              renderAll();
+            }
+            updateStatusUI(true, `متصل بالغرفة: ${room}`);
+          },
+          () => {
+            updateStatusUI(false, `تعذر الاتصال المباشر — الغرفة: ${room}`);
+          }
+        );
+      } catch (_) {
+        updateStatusUI(false, `تعذر تهيئة القاعدة — الغرفة: ${room}`);
+      }
+    }
+
+    function renderShelfNotes() {
+      if (!state.shelfNotes.length) {
+        el.shelfNotesList.innerHTML = `<p class="empty-msg">لا توجد ملاحظات فحص رف حالياً.</p>`;
+        return;
+      }
+
+      el.shelfNotesList.innerHTML = state.shelfNotes
+        .map((note) => {
+          const isEditing = state.editingShelfId === note.id;
+          return `
+            <div class="item-box">
+              <div class="item-row-top">
+                <div class="item-name-wrap">
+                  <span>📌</span>
+                  <span class="item-name">${escapeHtml(note.name)}</span>
+                </div>
+              </div>
+              <div class="item-actions">
+                <button type="button" class="btn btn-emerald btn-sm" data-action="move-to-order" data-id="${escapeHtml(note.id)}">+ إضافة للطلبية</button>
+                <button type="button" class="btn btn-outline btn-sm" data-action="edit-shelf" data-id="${escapeHtml(note.id)}">✏️ تعديل الاسم</button>
+                <button type="button" class="btn btn-soft-danger btn-sm" data-action="delete-shelf" data-id="${escapeHtml(note.id)}">رصيده كويس (حذف)</button>
+              </div>
+              ${
+                isEditing
+                  ? `
+                    <div class="inline-edit-box">
+                      <input
+                        type="text"
+                        class="input-field"
+                        id="editShelfInput_${escapeHtml(note.id)}"
+                        value="${escapeHtml(note.name)}"
+                        placeholder="اكتب اسم الصنف الجديد..."
+                      />
+                      <div class="item-actions">
+                        <button type="button" class="btn btn-emerald btn-sm" data-action="save-shelf-edit" data-id="${escapeHtml(note.id)}">حفظ الاسم</button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-action="cancel-edit">إلغاء</button>
+                      </div>
+                    </div>
+                  `
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderOrderItems() {
+      if (!state.orderItems.length) {
+        el.orderItemsList.innerHTML = `<p class="empty-msg">قائمة الطلبية فارغة حالياً.</p>`;
+        return;
+      }
+
+      el.orderItemsList.innerHTML = state.orderItems
+        .map((item) => {
+          const isEditing = state.editingOrderId === item.id;
+          return `
+            <div class="item-box">
+              <div class="item-row-top">
+                <div class="item-name-wrap">
+                  <span>🛍️</span>
+                  <span class="item-name">${escapeHtml(item.name)}</span>
+                  ${item.qty ? `<span class="item-qty-chip">${escapeHtml(item.qty)}</span>` : ""}
+                </div>
+              </div>
+              <div class="item-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-action="edit-order" data-id="${escapeHtml(item.id)}">✏️ تعديل الاسم</button>
+                <button type="button" class="btn btn-soft-danger btn-sm" data-action="delete-order" data-id="${escapeHtml(item.id)}">حذف</button>
+              </div>
+              ${
+                isEditing
+                  ? `
+                    <div class="inline-edit-box">
+                      <input
+                        type="text"
+                        class="input-field"
+                        id="editOrderName_${escapeHtml(item.id)}"
+                        value="${escapeHtml(item.name)}"
+                        placeholder="اسم الصنف الجديد..."
+                      />
+                      <input
+                        type="text"
+                        class="input-field"
+                        id="editOrderQty_${escapeHtml(item.id)}"
+                        value="${escapeHtml(item.qty || "")}"
+                        placeholder="الكمية أو الملاحظة (اختياري)"
+                      />
+                      <div class="item-actions">
+                        <button type="button" class="btn btn-emerald btn-sm" data-action="save-order-edit" data-id="${escapeHtml(item.id)}">حفظ التعديل</button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-action="cancel-edit">إلغاء</button>
+                      </div>
+                    </div>
+                  `
+                  : ""
+              }
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAll() {
+      renderShelfNotes();
+      renderOrderItems();
+    }
+
+    // إضافة ملاحظة فحص رف
+    el.shelfNoteForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = el.shelfNoteInput.value.trim();
+      if (!name) {
+        showToast("اكتب اسم الصنف أولاً");
+        return;
+      }
+      state.shelfNotes.unshift({
+        id: createId(),
+        name,
+        createdAt: Date.now()
+      });
+      el.shelfNoteInput.value = "";
+      await persistState();
+      showToast("تمت إضافة ملاحظة الفحص");
+    });
+
+    // إضافة صنف للطلبية
+    el.orderForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = el.orderNameInput.value.trim();
+      const qty = el.orderQtyInput.value.trim();
+      if (!name) {
+        showToast("اكتب اسم المنتج أولاً");
+        return;
+      }
+      state.orderItems.unshift({
+        id: createId(),
+        name,
+        qty,
+        createdAt: Date.now()
+      });
+      el.orderNameInput.value = "";
+      el.orderQtyInput.value = "";
+      await persistState();
+      showToast("تمت الإضافة إلى الطلبية");
+    });
+
+    // أحداث أزرار ملاحظات الرف
+    el.shelfNotesList.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+
+      if (action === "edit-shelf") {
+        state.editingShelfId = id;
+        state.editingOrderId = null;
+        renderAll();
+        const inp = document.getElementById(`editShelfInput_${id}`);
+        if (inp) inp.focus();
+      } else if (action === "cancel-edit") {
+        state.editingShelfId = null;
+        renderAll();
+      } else if (action === "save-shelf-edit") {
+        const inp = document.getElementById(`editShelfInput_${id}`);
+        const newName = inp ? inp.value.trim() : "";
+        if (!newName) {
+          showToast("اسم الصنف لا يمكن أن يكون فارغاً");
+          return;
+        }
+        state.shelfNotes = state.shelfNotes.map((n) =>
+          n.id === id ? { ...n, name: newName } : n
+        );
+        state.editingShelfId = null;
+        await persistState();
+        showToast("تم تحديث اسم الصنف");
+      } else if (action === "move-to-order") {
+        const target = state.shelfNotes.find((n) => n.id === id);
+        if (!target) return;
+        state.orderItems.unshift({
+          id: createId(),
+          name: target.name,
+          qty: "",
+          createdAt: Date.now()
+        });
+        state.shelfNotes = state.shelfNotes.filter((n) => n.id !== id);
+        await persistState();
+        showToast("تم نقل الصنف إلى الطلبية");
+      } else if (action === "delete-shelf") {
+        state.shelfNotes = state.shelfNotes.filter((n) => n.id !== id);
+        await persistState();
+        showToast("تم حذف الملاحظة");
+      }
+    });
+
+    // أحداث أزرار الطلبية
+    el.orderItemsList.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+
+      if (action === "edit-order") {
+        state.editingOrderId = id;
+        state.editingShelfId = null;
+        renderAll();
+        const inp = document.getElementById(`editOrderName_${id}`);
+        if (inp) inp.focus();
+      } else if (action === "cancel-edit") {
+        state.editingOrderId = null;
+        renderAll();
+      } else if (action === "save-order-edit") {
+        const nameInp = document.getElementById(`editOrderName_${id}`);
+        const qtyInp = document.getElementById(`editOrderQty_${id}`);
+        const newName = nameInp ? nameInp.value.trim() : "";
+        const newQty = qtyInp ? qtyInp.value.trim() : "";
+        if (!newName) {
+          showToast("اسم المنتج لا يمكن أن يكون فارغاً");
+          return;
+        }
+        state.orderItems = state.orderItems.map((it) =>
+          it.id === id ? { ...it, name: newName, qty: newQty } : it
+        );
+        state.editingOrderId = null;
+        await persistState();
+        showToast("تم حفظ تعديل الصنف");
+      } else if (action === "delete-order") {
+        state.orderItems = state.orderItems.filter((it) => it.id !== id);
+        await persistState();
+        showToast("تم حذف الصنف من الطلبية");
+      }
+    });
+
+    // نافذة إعداد المزامنة
+    el.openSyncModalBtn.addEventListener("click", () => {
+      el.dbUrlInput.value = state.dbUrl || DEFAULT_DB_URL;
+      el.roomKeyInput.value = state.room || DEFAULT_ROOM;
+      el.syncModal.classList.add("open");
+    });
+
+    el.closeSyncModalBtn.addEventListener("click", () => {
+      el.syncModal.classList.remove("open");
+    });
+
+    el.syncModal.addEventListener("click", (e) => {
+      if (e.target === el.syncModal) {
+        el.syncModal.classList.remove("open");
+      }
+    });
+
+    el.resetDefaultSyncBtn.addEventListener("click", () => {
+      el.dbUrlInput.value = DEFAULT_DB_URL;
+      el.roomKeyInput.value = DEFAULT_ROOM;
+    });
+
+    el.saveSyncBtn.addEventListener("click", async () => {
+      saveConfig(el.dbUrlInput.value, el.roomKeyInput.value);
+      el.syncModal.classList.remove("open");
+      loadLocalCache();
+      renderAll();
+      await connectFirebaseSync();
+      await persistState();
+      showToast("تم حفظ إعدادات المزامنة");
+    });
+
+    // بدء التشغيل التلقائي
+    loadSavedConfig();
+    loadLocalCache();
+    renderAll();
+    connectFirebaseSync();
+  </script>
+</body>
+</html>
